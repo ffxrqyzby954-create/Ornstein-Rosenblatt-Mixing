@@ -1,0 +1,616 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\Var}{\operatorname{Var}}
+\hypersetup{pdftitle={A finite-state rho-mixing process that is not Bernoulli},pdfauthor={Zhouding Liu}}
+\title[Maximal correlation and Bernoulli shifts]{A finite-state $\rho$-mixing process that is not Bernoulli}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10. Secondary 37A35, 37A25, 60J10}
+\keywords{Ornstein's question, maximal correlation, Rosenblatt mixing, Bernoulli shift,
+stationary process, Hamming distance, block independence}
+\begin{document}
+\begin{abstract}
+We construct a stationary process on a finite alphabet whose
+past--future maximal correlation is $O(\exp(-c\sqrt{\log n}))$
+and whose shift is not Bernoulli. This gives a negative answer
+to a question of Ornstein. Along a sequence of lengths, every
+coupling of two adjacent blocks to independent copies of their
+marginals must change a positive fraction of the symbols in
+expectation. The construction uses nested random intervals.
+Each interval carries two uniform labels. Under the product law
+of its children the sums of successive right and left labels
+are independent uniforms, even after conditioning on any one
+child. We change the law of these sums to that of a Markov chain
+with small maximal correlation across every cut. A counting
+argument controls the agreements of two words on intervals with
+unrelated initial labels, allowing different subdivisions and
+arbitrary relative positions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In the 1970s D.~S. Ornstein asked whether every strictly stationary
+finite-state process satisfying Rosenblatt's strong mixing condition
+is isomorphic to a Bernoulli shift. Bradley \cite[Question~4,
+p.~117]{B} records the question and its variants for stronger
+mixing coefficients. Weiss \cite[p.~1]{W} returns to the question
+in his study of generic finite partitions. Martin \cite{M} and Strittmatter \cite{S}
+obtained positive results under rate assumptions. We construct
+a counterexample under the condition of vanishing maximal
+correlation between past and future.
+
+For a process $X=(X_i)_{i\in\Z}$ put $\F_I=\sigma(X_i:i\in I)$.
+Write $\rho_X(n)$ for the supremum of $|\E FG|$ over centered
+real unit vectors in $L^2(\F_{(-\infty,0]})$ and
+$L^2(\F_{[n,\infty)})$, respectively. Replacing these vectors by
+centered indicators gives the strong mixing coefficient $\alpha_X(n)$,
+which is at most $\rho_X(n)/4$.
+
+\begin{theorem}\label{thm}
+There is a strictly stationary finite-state process $X$ with
+\[
+          \rho_X(n)\le C\exp(-c\sqrt{\log(n+1)})\qquad(n\ge1)
+\]
+for some $c,C>0$, which is not a factor of an iid shift.
+In particular its shift is not Bernoulli.
+\end{theorem}
+
+The correlation estimate concerns the usual ordered past and
+future. The question for interlaced maximal correlation
+$\rho^*$ is left open here.
+
+\subsection{A necessary coupling property}
+Let $I^-_n=[-n+1,0]$ and $I^+_n=[1,n]$, taking integer
+points in all intervals. For words on $I$ write $H_I$ for the
+number of unequal sites. Suppose a stationary finite-state process
+is a factor of an iid shift. Then
+\begin{equation}\label{eq:couple}
+ \inf \frac{1}{2n}\E\big[H_{I^-_n}(X,X^-)+H_{I^+_n}(X,X^+)\big]
+                      \longrightarrow 0 ,
+\end{equation}
+where the infimum runs over couplings of three copies with
+$X^-$ and $X^+$ independent of each other.
+Indeed, represent $X_0$ as a function of the iid sequence and
+approximate it with error probability below $\eta$ by a function
+of coordinates $[-b,b]$. This is possible by approximation of
+the finitely many level sets by cylinders. For $X^-$ keep the
+original inputs through zero and replace all later inputs by
+fresh copies. For $X^+$ keep the inputs after zero and replace
+the rest, using another independent sequence. The two resulting
+processes are independent. Except for at most $2b$ sites near
+the cut the two local approximations being compared agree, so
+the limsup in \eqref{eq:couple} is at most $2\eta$.
+
+\subsection{How the construction works}
+At each stage we have a string of independent blocks, each
+carrying a left and a right label. We add the right label of
+one block to the left label of the next. Given a single block,
+these sums are still independent uniform variables. To see this,
+move outwards from the given block, sampling a fresh uniform
+label at each step. We can therefore prescribe a new joint law
+for the sums without changing the distribution within any one
+block.
+
+We use this freedom twice. A chain with few possible successors
+and small maximal correlation allows us to separate the two sides
+of a cut at a small cost in covariance. The same restriction on
+successors makes it unlikely that two independent chains can pass
+through a common string of states. We choose the transitions so
+that, unless such a string is shared, only a bounded number of
+pairs of children with distinct endpoints can have related labels.
+Removing those children leaves the same problem at the next
+smaller scale. This argument compares actual words, with no
+requirement that the boundaries of the two subdivisions agree.
+The subdivisions and the auxiliary labels will all be hidden.
+
+\section{Chains and a change of law}
+
+Fix $r=32$. All groups below are finite vector spaces over
+$\mathbb F_2$. For a group $G$ of size $N=2^h$, let $D$ be a
+list of $d$ elements, allowing repetitions, such that
+\begin{equation}\label{eq:bias}
+ \max_{\chi\ne1}\left|d^{-1}\sum_{z\in D}\chi(z)\right|\le\eps ,
+\end{equation}
+where the maximum is over nonconstant characters. We may use
+$d=\lceil 4(h+1)\eps^{-2}\rceil$. For independent uniform
+entries the chance that a given character violates the bound
+is at most $2\exp(-d\eps^2/2)$ by the exponential bound for
+fair signs. A union bound proves existence.
+
+For each $c\in G^{r-1}$ fix $a_c\in G$. Start the sequence
+$Y$ with $r$ independent uniforms and use
+\begin{equation}\label{eq:chain}
+  Y_{i+r}=Y_i+a_{(Y_{i+1},\ldots,Y_{i+r-1})}+Z_i ,
+\end{equation}
+where $Z_i$ are fresh independent uniform draws from the list.
+We call $(Y_{i+1},\ldots,Y_{i+r-1})$ the context of step $i$.
+An allowed word is any word that can occur. Shorter words are
+obtained by restriction.
+
+\begin{lemma}\label{lem:chain}
+The sequence is stationary and every $r$ consecutive symbols
+are independent uniforms. Across any cut in the sequence the
+maximal correlation is at most $r\eps$.
+\end{lemma}
+\begin{proof}
+The chain of $r$-tuples preserves product uniform measure,
+since for a fixed context the oldest symbol is uniform and
+independent of the context. Let $P$ be the transition operator
+on this space and let $Q$ shift in a fresh independent uniform
+symbol. For every fixed context the difference acts on the
+last variable of a test function by a translate of averaging
+over $D$ minus uniform averaging. Its norm is at most $\eps$
+by the character expansion and \eqref{eq:bias}. Averaging the
+squared bounds over contexts gives $\|P-Q\|\le\eps$. Since
+both operators are contractions and $Q^r$ is projection onto
+constants, $\|P^r-Q^r\|\le r\eps$. At a cut the last $r$ symbols
+on the left and the first $r$ on the right are $r$ transitions
+apart. Conditioning on these two tuples and using the Markov
+property proves the bound. Short segments can be extended by
+stationarity.
+\end{proof}
+
+\subsection{Joining a list of children}
+Suppose $W_1,\ldots,W_k$ are independent random objects.
+Each has labels $U_i,V_i\in G$, both uniform, with arbitrary
+dependence within a child. Under this product law put
+\begin{equation}\label{eq:sums}
+                 Y_i=V_i+U_{i+1},\qquad 1\le i<k .
+\end{equation}
+For any $z$ the sums are independent uniforms conditional on
+$W_z$. Indeed, moving to the right reveals the new uniform $U$
+at each step, and moving to the left reveals the new uniform $V$.
+Replace the law of the sums by \eqref{eq:chain} on $k-1$
+symbols, keeping the old conditional law given the sums.
+
+\begin{lemma}\label{lem:split}
+Every child retains its own law. Given $W_z$, the sums have the
+prescribed chain law. Given also the sums, the children to the
+left and to the right of $z$ are independent. The former are
+sampled using just $U_z$ and $Y_1,\ldots,Y_{z-1}$, the latter
+using just $V_z$ and $Y_z,\ldots,Y_{k-1}$.
+\end{lemma}
+\begin{proof}
+The change of law multiplies the original density by a function
+of the sums of mean one conditional on $W_z$. To sample to
+the left, use the original law of $W_{z-1}$ conditioned on
+$V_{z-1}=Y_{z-1}+U_z$, then that of $W_{z-2}$ conditioned on
+$V_{z-2}=Y_{z-2}+U_{z-1}$, and continue. Each conditioning
+value had probability $1/N$ before it was imposed. On the right
+condition in turn on $U_{i+1}=Y_i+V_i$. This gives exactly
+the product law conditioned on the sums and $W_z$, which the
+change of law preserves.
+\end{proof}
+
+Give the parent two labels $U,V\in G^r$. For $k-1\ge r$
+take the first and last $r$ sums, respectively, in their usual
+order. For $s=k-1<r$ sample $r-s$ independent uniform entries
+$P_1,\ldots,P_{r-s}$ independently of everything else and put
+\begin{equation}\label{eq:pad}
+ U=(Y_1,\ldots,Y_s,P_1,\ldots,P_{r-s}),\qquad
+ V=(P_1,\ldots,P_{r-s},Y_1,\ldots,Y_s).
+\end{equation}
+Both labels are uniform. The shared padding keeps the number
+of possible values of $V$ given $U$ small even for short lists.
+
+\section{A stationary process and its mixing rate}
+
+Choose large integers $M$ and $h_0$, in that order. For $j\ge1$
+put
+\[
+ m_j=M2^j,\quad K_j=m_j^2,\quad
+ b_j=\prod_{i=1}^j m_i,\quad \eps_j=2^{-j},
+ \qquad b_0=1 .
+\]
+Take $G_0=\mathbb F_2^{h_0}$, $G_j=G_{j-1}^r$ and write
+$N_j=|G_j|=2^{h_j}$, so $h_j=r^jh_0$. At level $j$ use
+\eqref{eq:chain} on $G_{j-1}$ with $\eps_j$ and list size
+$d_j=\lceil4(h_{j-1}+1)\eps_j^{-2}\rceil$. We will choose
+the translations in Section~\ref{sec:count}. The mixing estimate
+holds for every choice.
+
+Give the edges $(i,i+1)$ independent integer marks $T_i$ with
+$\PP(T_i\ge j)=1/b_j$ for $j\ge0$. Cut at all edges marked
+at least $j$ to obtain the level $j$ blocks. Write $B_j(x)$
+for the one containing $x$. A level zero block is a single
+site carrying a uniform letter in $G_0$, with both labels equal
+to that letter. Given the marks, recursively assign a law to
+each level $j$ block by joining its level $j-1$ children as
+above, including their entire contents and labels. There is
+no cutoff on the number of children in the construction.
+
+These laws specify a stationary process. Indeed, almost surely
+all the blocks at finite levels are finite, and any finite set
+of sites lies eventually in a single block since each mark is
+finite. By Lemma~\ref{lem:split} its law is consistent under
+passage to larger blocks. Equivalently one can first use
+independent blocks at a finite top level and let that level
+tend to infinity. Given the marks, all finite observations,
+including labels of finitely many specified blocks, have
+eventually constant laws. This gives measurable conditional
+laws and translation invariance after averaging. Only the
+letters at level zero form the process $X$.
+
+\subsection{One-sided observations}
+Fix a site $x$ and work conditionally on the marks. Inside
+$B_j(x)$ let the left observation consist of the letters strictly
+before $x$ and the label $U$ of this block. The right observation
+consists of the letters strictly after $x$ and its label $V$.
+Write $\lambda_j$ for the maximal correlation of these two
+observations under this conditional law.
+
+\begin{lemma}\label{lem:one}
+The law of the left observation depends only on marks $T_i$
+with $i<x$. The law on the right depends only on marks $T_i$
+with $i\ge x$.
+\end{lemma}
+\begin{proof}
+At a single site the assertion is immediate. In a parent of $k$
+children let child $z$ contain $x$. All earlier children, with
+their internal subdivisions, are determined by the left marks.
+The induction hypothesis gives the joint law of $U_z$ and the
+part of this child strictly before $x$. By Lemma~\ref{lem:split}
+we need only the first $z-1$ sums to sample the preceding
+children. Their joint law is a segment of the stationary chain,
+independent of the length to the right. If $z-1\ge r$, these
+sums also give the parent's left label. If $z-1<r$, the remaining
+entries of that label are fresh independent uniforms relative to
+these sums and the child, whether they come from the first $r$
+sums or from \eqref{eq:pad}. The same sampling argument from
+the right uses the last $k-z$ sums, with missing entries placed
+at the beginning of the right label. This proves both assertions.
+\end{proof}
+
+For $j\ge1$ call the cut at $x$ interior at level $j$ if there
+are at least $r$ children on each side of the child containing
+$x$ in $B_j(x)$. Failure on either specified side has probability
+at most $r/m_j$ and is measurable using only the marks on that
+side. In fact, on moving out from $x$ the successive boundaries
+of level $j-1$ are independently retained as level $j$ boundaries
+with probability $1/m_j$. The number of whole children before
+the first retained boundary on that side has the geometric law
+on $\{0,1,\ldots\}$ of the number of failures before success.
+
+\begin{lemma}\label{lem:cut}
+At an interior cut,
+\[
+                   \lambda_j\le r\eps_j+\lambda_{j-1}.
+\]
+The same estimate holds when observing only a subset of the
+letters on each side, provided the lower correlation uses those
+subsets within the child together with the child's respective
+labels.
+\end{lemma}
+\begin{proof}
+Take centered unit functions $F,H$ of the two observations.
+Condition on the entire child $W_z$ containing $x$. The two
+parent labels now use sums on their respective sides of the cut
+between $Y_{z-1}$ and $Y_z$. By Lemma~\ref{lem:split} the remaining
+randomness on the two sides, given the sums and the child, is
+independent and uses only the corresponding sums. Thus the
+conditional covariance in absolute value is at most
+\[
+ r\eps_j
+   \big(\E[F^2\mid W_z]\E[H^2\mid W_z]\big)^{1/2}
+\]
+by Lemma~\ref{lem:chain}. Its expectation is at most $r\eps_j$.
+The conditional means depend respectively on just the left
+and the right observations of the child. Their norms are at
+most one, so their covariance contributes at most the lower
+correlation. The argument uses no omitted letters.
+\end{proof}
+
+\begin{lemma}\label{lem:rho}
+The process satisfies the estimate in Theorem~\ref{thm}.
+\end{lemma}
+\begin{proof}
+Take $x=\lfloor n/2\rfloor$ for large $n$ and fix $J\ge1$.
+Require that $B_J(x)$ be contained in $[1,n-1]$ and that the
+cut be interior at every level $j\ge J$. The exceptions are
+contained in the union of two events, one on each side, each of
+probability at most
+\begin{equation}\label{eq:badcut}
+          p=\exp(-n/(3b_J))+\sum_{j\ge J} r/m_j .
+\end{equation}
+For the first term use the absence of an edge of mark at least
+$J$ on the specified side within the gap.
+
+Consider centered unit functions $F,H$ of finitely many letters
+through zero and from $n$ onwards. Given the marks put
+$A=(\E[F^2\mid T])^{1/2}$ and $B=(\E[H^2\mid T])^{1/2}$.
+By Lemma~\ref{lem:one} and passage to sufficiently large blocks,
+$A$ and the conditional mean of $F$ are functions of the left
+marks, and the corresponding assertions hold on the right.
+In particular the two conditional means have zero covariance.
+
+On the required event iterate Lemma~\ref{lem:cut} down from
+a block containing all the observations. At level $J$ only
+the two labels remain, since all its letters lie in the gap.
+They are disjoint initial and final $r$-tuples of the chain
+by interiority. Lemma~\ref{lem:chain} bounds their maximal
+correlation by $r\eps_J$. Hence the conditional covariance of
+$F,H$ in absolute value is at most $AB\sum_{j\ge J}r\eps_j$.
+On exceptions use $AB$. The contribution from an exceptional
+event $E$ on the left is at most
+$\E[A\ind_E]\E B\le\sqrt p$, by independence of the two sets
+of marks. The right gives the same bound. Thus
+\[
+           \rho_X(n)\le 2\sqrt p+\sum_{j\ge J} r\eps_j ,
+\]
+by cylinder approximation. Take $J$ largest with $b_J\le\sqrt n$.
+Since $b_J=M^J 2^{J(J+1)/2}$, we have $J\asymp\sqrt{\log n}$,
+as required.
+\end{proof}
+
+\section{Choosing the translations}\label{sec:count}
+
+We will compare blocks of the same level even when their lengths
+and subdivisions differ. For $j=0$ let $\Gamma_0$ and $\rr_0$
+both be equality on $G_0$. At level $j\ge1$ let
+$\Gamma_j\subset G_j\times G_j$ consist of the possible label
+pairs $(U,V)$ from any allowed word of $k-1$ sums with
+$1\le k\le K_j$, including the padding rule. For fixed $U$
+there are at most
+\begin{equation}\label{eq:degree}
+              D_j=r+K_j d_j^{K_j}
+\end{equation}
+choices of $V$. Indeed, a short word gives a cyclic permutation,
+and a word starting with the given tuple has at most $d_j$
+choices at each step. Put $D_0=1$.
+
+For $u,u'\in G_j$ write $u\rr_j u'$ if $u=u'$ or if two
+allowed words of lengths between $r+1$ and $K_j$, starting with
+$u,u'$ respectively, have a common context among their steps
+in \eqref{eq:chain}. This is a symmetric relation. The maximum
+number of neighbors of a vertex, including itself, is at most
+\begin{equation}\label{eq:rel}
+             1+K_j^2 d_j^{2K_j}N_{j-1}.
+\end{equation}
+From $u$ one can reach at most $K_j d_j^{K_j}$ contexts by
+running the chain forward. A given context specifies all but
+the first symbol of the tuple immediately before its step.
+There are $N_{j-1}$ choices for that symbol and at most $d_j$
+predecessors at each step backwards, which proves the bound.
+
+Set $L=10r$. We call a word simple if all its step contexts
+are distinct. We will use the following two properties of the
+translations.
+
+\begin{lemma}\label{lem:choice}
+For $M$ fixed and $h_0$ sufficiently large, translations at
+every level can be chosen so that the degree of $\rr_j$ is at
+most $N_j^{1/4}$ and the following statements hold for $j\ge1$.
+\begin{enumerate}
+\item A chain word of length at most $K_j$ fails to be simple
+with probability at most $2^{-j}/M$.
+\item Consider two lists $(u_i,v_i)_{i=1}^k$ and
+$(u'_i,v'_i)_{i=1}^{k'}$ in $\Gamma_{j-1}$ with
+$2r+1\le k,k'\le K_j$. Suppose the two words of successive
+sums $v_i+u_{i+1}$ and $v'_i+u'_{i+1}$ are allowed, simple,
+and have disjoint sets of step contexts. Then there is no
+matching of size $L$ between the lists with
+$u_i\rr_{j-1}u'_t$ for each matched pair $(i,t)$.
+A matching uses each index on either side at most once.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The degree bound follows from \eqref{eq:rel} and $r=32$.
+The uniformity in $j$ of this and the estimates below follows
+from
+\begin{equation}\label{eq:scales}
+ \sup_{j\ge1}
+ \frac{K_j\log_2(D_{j-1}d_j)+L\log_2 K_j+j+\log_2 M}
+      {h_{j-1}}\longrightarrow0 \qquad (h_0\to\infty).
+\end{equation}
+In fact $K_j=M^2 4^j$, $\log_2 d_j=O(1+j+\log h_0)$
+and $h_{j-1}=32^{j-1}h_0$. The numerator is bounded by
+$C_M16^j(1+j+\log h_0)$.
+
+Choose the levels in succession. With earlier levels fixed,
+write $N=N_{j-1}$ and sample the translations $a_c$ independently
+and uniformly in $G_{j-1}$. Until a context repeats, each step
+uses a fresh translation, so the chance of a repeat in a word
+of length $K_j$, averaged over translations, is at most
+$K_j^2 N^{-(r-1)}$. Indeed the word can be coupled to independent
+uniforms up to the first repeat. Even overlapping strings of
+$r-1$ independent uniform symbols at two distinct starting
+positions agree with probability $N^{-(r-1)}$, by exposing the
+later entries in order. The probability over translations that
+the first assertion fails is at most $M2^j K_j^2 N^{-(r-1)}$,
+which is below $1/4$. Shorter words are prefixes.
+
+For the second assertion fix $k,k'$ and a proposed matching.
+There are at most
+\[
+       N^{k+k'} N^{-3L/4} D_{j-1}^{k+k'}
+\]
+choices of the lists respecting the matching. This uses the
+degree bound at the preceding level for each of its disjoint
+pairs. With the lists fixed the two words are fixed. If their
+contexts are distinct within and across the two words, their
+probability of both being allowed is at most
+\[
+                  (d_j/N)^{k+k'-2-2r}.
+\]
+Each step restricts its own independent translation to a set of
+at most $d_j$ values. Summing over the lengths and matchings
+bounds the probability of any violation by
+\[
+       K_j^{2+2L}(D_{j-1}d_j)^{2K_j} N^{2+2r-3L/4}<1/4
+\]
+by \eqref{eq:scales}. Thus both assertions can be secured at
+every stage.
+\end{proof}
+
+\section{A lower bound on the number of changes}
+
+Use the translations of Lemma~\ref{lem:choice}. Call a level
+$j\ge1$ block good if it has between $2r+1$ and $K_j$ children,
+its word of sums is simple and, when $j\ge2$, none of its
+children has more than $K_{j-1}$ children of its own. Goodness
+makes no recursive demand on earlier levels.
+
+\begin{lemma}\label{lem:bad}
+For $a_j=M^{1/2}2^{j/2}$, $j\ge0$, we have
+\[
+ \sum_{j\ge1}\PP(B_j(0)\text{ is not good})
+    +\sum_{j\ge0}\PP(|B_j(0)|>a_j b_j)=o(1)
+                         \quad (M\to\infty)
+\]
+uniformly in the choices satisfying Lemma~\ref{lem:choice}.
+\end{lemma}
+\begin{proof}
+The number of children of $B_j(0)$ has the law of one plus
+two independent counts of failures before a success of
+probability $1/m_j$. Consequently the probability of fewer
+than $2r+1$ children is at most $2r/m_j$, and that of more
+than $K_j$ is at most $2\exp(-m_j/3)$ for large $M$.
+Conditional on the marks and an allowed length, simplicity
+fails with probability at most $2^{-j}/M$ by preservation of
+the block law.
+
+For the condition on the preceding level, the child containing
+zero has the same two-sided estimate at level $j-1$. Each
+other child, scanned from the central child outwards on either
+side, has a geometric number of children on $\{1,2,\ldots\}$
+with parameter $1/m_{j-1}$. To see this, construct the
+boundaries by independent thinning at each step, starting with
+all edges. The successive spacings in the list of level $j-2$
+boundaries, beyond the nearest retained boundary on either
+side of zero, are geometric. When the parent has at most $K_j$
+children it suffices to check the first $K_j$ spacings on
+each side, whether or not they belong to the parent. Thus the
+extra cost is bounded by
+$2\exp(-m_{j-1}/3)+2K_j\exp(-m_{j-1})$ for $j\ge2$.
+Finally the actual length at level $j$ is one plus two counts
+of failures with success probability $1/b_j$. The second sum
+is at most $\sum_{j\ge0}2\exp(-a_j/3)$ for large $M$.
+All the displayed bounds are summable with sum tending to zero.
+\end{proof}
+
+\begin{lemma}\label{lem:agree}
+Let two copies of the full construction be coupled arbitrarily.
+Take an interval $I$ of $n=\lfloor b_m/100\rfloor$ sites,
+$m\ge1$. On the event $E$ that each copy has a single level
+$m$ block covering $I$ and the two left labels of these blocks
+are unrelated under $\rr_m$, let $S$ be the number of agreeing
+letters on $I$. Then
+\[
+              \E[\ind_E S]\le n\,\delta(M),
+              \qquad\delta(M)\to0 \quad(M\to\infty),
+\]
+uniformly in $m$ and the coupling.
+\end{lemma}
+\begin{proof}
+Charge first all sites lying in a block that is not good at
+any level $1,\ldots,m$ in either copy, or in a block of size
+greater than $a_j b_j$ at any level $0\le j\le m$. By stationarity
+and Lemma~\ref{lem:bad} the expected number charged is $o(n)$
+uniformly.
+
+On $E$, compare the two covering blocks. Whenever a pair of
+level $j$ blocks with unrelated left labels has uncharged sites
+in its intersection, both are good. Their words of sums have
+disjoint contexts by the definition of $\rr_j$, and their
+children have label pairs in $\Gamma_{j-1}$. Form the bipartite
+graph joining children with related left labels. The endpoints
+of any maximal matching cover all edges. By Lemma~\ref{lem:choice}
+these endpoints comprise fewer than $2L$ children. Charge all
+remaining sites of the intersection in these children, at most
+$2L a_{j-1} b_{j-1}$ sites. On the remainder every intersecting
+child pair has unrelated left labels. Continue downwards on
+these pairs. At level zero unrelated labels are unequal letters.
+Hence every agreement has been charged.
+
+At level $j$ the number of intersecting pairs on $I$ is at
+most one plus the number of internal level $j$ boundaries
+in the two copies, counting both sets. Its expectation is
+at most $1+2n/b_j$, without conditioning on $E$. The additional
+expected charge divided by $n$ is at most
+\[
+ \sum_{j=1}^m 2L a_{j-1} b_{j-1}(1/n+2/b_j)
+       \le 404L\sum_{j\ge1}\frac{a_{j-1}}{m_j}=O(M^{-1/2}),
+\]
+since $n\ge b_m/200$ for large $M$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+We have proved the correlation bound. For any coupling as in
+\eqref{eq:couple}, extend the three processes to include their
+marks and labels by sampling conditionally given each letter
+sequence, independently between copies. These are standard
+Borel spaces. In particular the two comparison copies remain
+independent.
+
+Take $n=\lfloor b_m/100\rfloor$. With probability at least
+$1-4n/b_m$ a single level $m$ block of $X$ covers
+$I^-_n\cup I^+_n$, and one block in each comparison copy covers
+its own interval. This follows by a union bound over internal
+edges. Consider the level $m$ left labels in the comparison
+copies at the blocks containing sites zero and one, respectively.
+They are independent uniforms by the conditional block laws.
+The probability that they have any common $\rr_m$ neighbor is
+at most $N_m^{-1/2}$, since the degree is at most $N_m^{1/4}$.
+
+On simultaneous coverage and in the absence of a common neighbor,
+the original block has an unrelated left label to at least one
+of the two comparison blocks. Thus at least one of the two events
+in Lemma~\ref{lem:agree} holds. Subtracting the agreements on
+those events gives
+\[
+ \E[H_{I^-_n}(X,X^-)+H_{I^+_n}(X,X^+)]
+     \ge n\big(1-4n/b_m-N_m^{-1/2}-2\delta(M)\big).
+\]
+Choose $M$ sufficiently large and then $h_0$ as above. For
+all large $m$ the right side exceeds $n/2$, contradicting
+\eqref{eq:couple}. This argument puts no observability condition
+on the marks or labels.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B}
+R.~C. Bradley (2005).
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of
+strong mixing conditions. A survey and some open questions}.
+\emph{Probab. Surv.} \textbf{2}, 107--144.
+\bibitem{M}
+N.~F.~G. Martin (1974).
+The Rosenblatt mixing condition and Bernoulli shifts.
+\emph{Ann. Probab.} \textbf{2}, 333--338.
+\bibitem{S}
+W. Strittmatter (1989).
+\href{https://doi.org/10.1080/17442508908833564}{Measures of dependence
+for processes in metric spaces}.
+\emph{Stochastics Stochastics Rep.} \textbf{27}, 33--50.
+\bibitem{W}
+B. Weiss (2025).
+\href{https://arxiv.org/abs/2507.21620}{Some generic properties of processes}.
+arXiv:2507.21620.
+\end{thebibliography}
+\end{document}
