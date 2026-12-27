@@ -4,7 +4,7 @@
 
 [Paper](Ornstein_Mixing.pdf) · [LaTeX source](Ornstein_Mixing.tex) · [Finite checks](check_ornstein.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## Ornstein’s question
 
